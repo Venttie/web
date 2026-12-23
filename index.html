@@ -298,15 +298,27 @@
           <span class="rule-dark" aria-hidden="true"></span>
         </div>
         <!-- Baseline sits at exact y=170 (bottom edge of viewBox), zero gap and zero overlap -->
+        <!-- Masking a gradient rect flattens overlapping glyph stems into one seamless color -->
         <svg class="wordmark-svg" viewBox="0 0 980 170" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Portfolio.">
-          <text
-            class="wordmark-text"
-            x="490"
-            y="170"
-            text-anchor="middle"
-            dominant-baseline="alphabetic"
-            fill="#000000"
-          >Portfolio.</text>
+          <defs>
+            <linearGradient id="topWordGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="170">
+              <stop offset="0%" stop-color="#3a3a3a" />
+              <stop offset="48%" stop-color="#222222" />
+              <stop offset="66.67%" stop-color="#060606" />
+              <stop offset="100%" stop-color="#000000" />
+            </linearGradient>
+            <mask id="topWordMask" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="170">
+              <text
+                class="wordmark-text"
+                x="490"
+                y="170"
+                text-anchor="middle"
+                dominant-baseline="alphabetic"
+                fill="#ffffff"
+              >Portfolio.</text>
+            </mask>
+          </defs>
+          <rect x="0" y="0" width="980" height="170" fill="url(#topWordGrad)" mask="url(#topWordMask)" />
         </svg>
       </div>
     </section>
@@ -315,25 +327,29 @@
       <div class="inner">
         <div class="reflection-wrap" aria-hidden="true">
           <!-- Exact mirror of the top SVG anchored at y=0 (top edge of dark plane) -->
+          <!-- Masked rect guarantees overlapping glyph stems never double-blend -->
           <svg class="wordmark-svg" viewBox="0 0 980 170" preserveAspectRatio="xMidYMin meet">
             <defs>
-              <linearGradient id="reflectGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-165">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-                <stop offset="32%" stop-color="#ffffff" stop-opacity="0.58" />
-                <stop offset="70%" stop-color="#ffffff" stop-opacity="0.14" />
+              <linearGradient id="reflectGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="155">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+                <stop offset="30%" stop-color="#dcdcdc" stop-opacity="0.72" />
+                <stop offset="65%" stop-color="#666666" stop-opacity="0.24" />
                 <stop offset="100%" stop-color="#111111" stop-opacity="0" />
               </linearGradient>
+              <mask id="reflectMask" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="170">
+                <g transform="translate(0, 0) scale(1, -1)">
+                  <text
+                    class="wordmark-text"
+                    x="490"
+                    y="0"
+                    text-anchor="middle"
+                    dominant-baseline="alphabetic"
+                    fill="#ffffff"
+                  >Portfolio.</text>
+                </g>
+              </mask>
             </defs>
-            <g transform="translate(0, 0) scale(1, -1)">
-              <text
-                class="wordmark-text"
-                x="490"
-                y="0"
-                text-anchor="middle"
-                dominant-baseline="alphabetic"
-                fill="url(#reflectGrad)"
-              >Portfolio.</text>
-            </g>
+            <rect x="0" y="0" width="980" height="170" fill="url(#reflectGrad)" mask="url(#reflectMask)" />
           </svg>
         </div>
       </div>
