@@ -40,12 +40,13 @@
       overflow-x: hidden;
     }
 
+    /* Exact 50/50 split centered on the viewport horizon */
     .cover {
       position: relative;
       width: 100%;
       min-height: 100svh;
       display: grid;
-      grid-template-rows: 55.5% 44.5%;
+      grid-template-rows: 1fr 1fr;
       overflow: hidden;
     }
 
@@ -57,8 +58,8 @@
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding: 48px 6vw 0;
-      z-index: 2;
+      padding: 40px 6vw 0;
+      overflow: hidden;
     }
 
     /* Bottom Dark Plane */
@@ -69,8 +70,8 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 0 6vw clamp(28px, 4.4vh, 52px);
-      z-index: 1;
+      padding: 0 6vw clamp(28px, 4.4vh, 48px);
+      overflow: hidden;
     }
 
     .inner {
@@ -88,13 +89,13 @@
       margin-bottom: clamp(10px, 1.4vw, 18px);
       width: 100%;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
       animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
     }
 
     .eyebrow {
       font-family: var(--font-sans);
-      font-size: clamp(14px, 2.5vw, 38px);
+      font-size: clamp(14px, 2.3vw, 36px);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--ink);
@@ -108,65 +109,43 @@
       background: var(--line-dark);
       transform-origin: left center;
       transform: scaleX(0);
-      animation: drawLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+      animation: drawLine 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
     }
 
-    /* Main Portfolio Wordmark sitting flush on the horizon */
-    .wordmark-wrap {
+    /* Baseline-exact SVG wordmark (zero gap, zero overlap) */
+    .wordmark-svg {
+      display: block;
       width: 100%;
-      display: flex;
-      justify-content: center;
-      overflow: visible;
-    }
-
-    .wordmark {
-      font-family: var(--font-sans);
-      font-size: clamp(66px, 16.4vw, 244px);
-      font-weight: 900;
-      letter-spacing: -0.072em;
-      line-height: 0.79;
-      color: #000000;
-      user-select: none;
-      white-space: nowrap;
-      text-align: center;
-      transform: translateY(0.03em);
+      height: auto;
+      overflow: hidden;
       opacity: 0;
-      animation: heroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+      animation: fadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
     }
 
-    /* Mirrored Reflection inside Dark Plane */
+    .wordmark-text {
+      font-family: "Inter", "Pretendard", sans-serif;
+      font-weight: 900;
+      font-size: 220px;
+      letter-spacing: -13px;
+    }
+
+    /* Bottom block sits flush at top of dark plane, directly mirroring baseline */
     .reflection-wrap {
       width: 100%;
-      display: flex;
-      justify-content: center;
       overflow: hidden;
       pointer-events: none;
       user-select: none;
-      padding-bottom: clamp(18px, 3vh, 36px);
+      opacity: 0;
+      animation: fadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
     }
 
-    .reflection {
-      font-family: var(--font-sans);
-      font-size: clamp(66px, 16.4vw, 244px);
-      font-weight: 900;
-      letter-spacing: -0.072em;
-      line-height: 0.79;
-      white-space: nowrap;
-      text-align: center;
-      transform: scaleY(-1) translateY(0.03em);
-      background: linear-gradient(
-        to top,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(255, 255, 255, 0.72) 26%,
-        rgba(255, 255, 255, 0.22) 60%,
-        rgba(255, 255, 255, 0) 90%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-      opacity: 0;
-      animation: reflectReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+    .bottom-content {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(24px, 4.4vh, 52px);
+      padding-top: clamp(16px, 2.8vh, 32px);
     }
 
     /* Korean Tagline Row */
@@ -175,16 +154,14 @@
       align-items: center;
       gap: clamp(14px, 2vw, 28px);
       width: 100%;
-      margin-top: clamp(4px, 1vh, 14px);
-      margin-bottom: clamp(28px, 5vh, 64px);
       opacity: 0;
-      transform: translateY(10px);
-      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+      transform: translateY(8px);
+      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
     }
 
     .tagline {
       font-family: var(--font-kr);
-      font-size: clamp(14px, 2vw, 29px);
+      font-size: clamp(14px, 1.9vw, 27px);
       font-weight: 600;
       letter-spacing: -0.025em;
       color: var(--muted-dark);
@@ -198,7 +175,7 @@
       background: var(--line-light);
       transform-origin: left center;
       transform: scaleX(0);
-      animation: drawLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
+      animation: drawLine 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.56s forwards;
     }
 
     /* Footer Meta Grid */
@@ -208,10 +185,10 @@
       grid-template-columns: repeat(3, minmax(0, auto));
       justify-content: space-between;
       align-items: end;
-      gap: 24px 36px;
+      gap: 20px 36px;
       opacity: 0;
-      transform: translateY(10px);
-      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+      transform: translateY(8px);
+      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
     }
 
     .meta-item {
@@ -222,7 +199,7 @@
 
     .meta-label {
       font-family: var(--font-sans);
-      font-size: clamp(12px, 1.05vw, 17px);
+      font-size: clamp(12px, 1vw, 16px);
       font-weight: 700;
       letter-spacing: -0.01em;
       color: var(--muted-label);
@@ -230,12 +207,12 @@
 
     .meta-value {
       font-family: var(--font-sans);
-      font-size: clamp(13px, 1.05vw, 17px);
+      font-size: clamp(13px, 1vw, 16px);
       font-weight: 500;
       letter-spacing: -0.01em;
       color: rgba(255, 255, 255, 0.82);
       text-decoration: none;
-      transition: color 0.2s ease, opacity 0.2s ease;
+      transition: color 0.2s ease;
     }
 
     a.meta-value:hover {
@@ -244,7 +221,6 @@
       text-underline-offset: 4px;
     }
 
-    /* Animations */
     @keyframes fadeUp {
       to {
         opacity: 1;
@@ -252,25 +228,9 @@
       }
     }
 
-    @keyframes heroReveal {
-      from {
-        opacity: 0;
-        transform: translateY(0.14em);
-      }
+    @keyframes fadeIn {
       to {
         opacity: 1;
-        transform: translateY(0.03em);
-      }
-    }
-
-    @keyframes reflectReveal {
-      from {
-        opacity: 0;
-        transform: scaleY(-1) translateY(0.1em);
-      }
-      to {
-        opacity: 0.9;
-        transform: scaleY(-1) translateY(0.03em);
       }
     }
 
@@ -280,28 +240,22 @@
       }
     }
 
-    /* Responsive adjustments */
     @media (max-width: 720px) {
-      .cover {
-        grid-template-rows: 50% 50%;
-      }
-
       .plane-top {
-        padding: 36px 24px 0;
+        padding: 28px 24px 0;
       }
 
       .plane-bottom {
-        padding: 0 24px 36px;
+        padding: 0 24px 32px;
       }
 
       .eyebrow-row {
-        gap: 14px;
-        margin-bottom: 12px;
+        gap: 12px;
+        margin-bottom: 10px;
       }
 
       .tagline-row {
         gap: 12px;
-        margin-bottom: 36px;
       }
 
       .tagline {
@@ -310,12 +264,12 @@
       }
 
       .rule-light {
-        min-width: 32px;
+        min-width: 24px;
       }
 
       .meta {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 16px;
         justify-content: start;
       }
     }
@@ -323,17 +277,14 @@
     @media (prefers-reduced-motion: reduce) {
       .eyebrow-row,
       .rule-dark,
-      .wordmark,
-      .reflection,
+      .wordmark-svg,
+      .reflection-wrap,
       .tagline-row,
       .rule-light,
       .meta {
         opacity: 1;
         transform: none;
         animation: none;
-      }
-      .reflection {
-        transform: scaleY(-1) translateY(0.03em);
       }
     }
   </style>
@@ -346,17 +297,48 @@
           <span class="eyebrow">2026 UXUI DESIGN</span>
           <span class="rule-dark" aria-hidden="true"></span>
         </div>
-        <div class="wordmark-wrap">
-          <h1 class="wordmark">Portfolio.</h1>
-        </div>
+        <!-- Baseline sits at exact y=170 (bottom edge of viewBox), zero gap and zero overlap -->
+        <svg class="wordmark-svg" viewBox="0 0 980 170" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Portfolio.">
+          <text
+            class="wordmark-text"
+            x="490"
+            y="170"
+            text-anchor="middle"
+            dominant-baseline="alphabetic"
+            fill="#000000"
+          >Portfolio.</text>
+        </svg>
       </div>
     </section>
 
     <section class="plane-bottom">
       <div class="inner">
         <div class="reflection-wrap" aria-hidden="true">
-          <div class="reflection">Portfolio.</div>
+          <!-- Exact mirror of the top SVG anchored at y=0 (top edge of dark plane) -->
+          <svg class="wordmark-svg" viewBox="0 0 980 170" preserveAspectRatio="xMidYMin meet">
+            <defs>
+              <linearGradient id="reflectGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-165">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="32%" stop-color="#ffffff" stop-opacity="0.58" />
+                <stop offset="70%" stop-color="#ffffff" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#111111" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(0, 0) scale(1, -1)">
+              <text
+                class="wordmark-text"
+                x="490"
+                y="0"
+                text-anchor="middle"
+                dominant-baseline="alphabetic"
+                fill="url(#reflectGrad)"
+              >Portfolio.</text>
+            </g>
+          </svg>
         </div>
+      </div>
+
+      <div class="bottom-content">
         <div class="tagline-row">
           <p class="tagline">보이는 화면 너머, 사람의 경험을 설계하는 디자이너</p>
           <span class="rule-light" aria-hidden="true"></span>
