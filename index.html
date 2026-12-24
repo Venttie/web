@@ -554,6 +554,29 @@
       margin-top: calc(2 * var(--u));
     }
 
+    .award-list {
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--u));
+    }
+
+    .award-text {
+      font-size: calc(24 * var(--u));
+      font-weight: 500;
+      color: #2f2f2f;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .award-sub {
+      display: block;
+      font-size: calc(20 * var(--u));
+      color: #5d5d5d;
+      margin-top: calc(2 * var(--u));
+      line-height: 1.35;
+    }
+
     .lang-list {
       display: flex;
       flex-direction: column;
@@ -1111,11 +1134,14 @@
 
             <div class="side-group">
               <h3 class="side-heading">Honors &amp; Awards</h3>
-              <p class="side-text">
-                단국대학교 장학금 총 5회 수혜
-                <span class="side-sub">· 성적우수 및 일반 장학금</span>
-              </p>
-              <p class="side-text">제13회 노원구 학생미술대회&nbsp;&nbsp;특선<br />제12회 전국 톰보연필 소묘전&nbsp;&nbsp;입선</p>
+              <div class="award-list">
+                <p class="award-text">
+                  단국대학교 장학금 총 5회 수혜
+                  <span class="award-sub">· 성적우수 및 일반 장학금</span>
+                </p>
+                <p class="award-text">제13회 노원구 학생미술대회&nbsp;&nbsp;특선</p>
+                <p class="award-text">제12회 전국 톰보연필 소묘전&nbsp;&nbsp;입선</p>
+              </div>
             </div>
           </aside>
 
