@@ -522,6 +522,30 @@
       margin-top: 2px;
     }
 
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lang-row {
+      display: grid;
+      grid-template-columns: 2.9em auto 1fr;
+      align-items: baseline;
+      column-gap: 7px;
+      font-size: clamp(14px, 1.08vw, 16.5px);
+      font-weight: 500;
+      color: #2f2f2f;
+      line-height: 1.55;
+      letter-spacing: -0.015em;
+    }
+
+    .lang-name {
+      display: flex;
+      justify-content: space-between;
+      letter-spacing: 0;
+    }
+
     .about-center {
       display: flex;
       flex-direction: column;
@@ -1015,7 +1039,18 @@
 
             <div class="side-group">
               <h3 class="side-heading">Languages</h3>
-              <p class="side-text">일본어 · JLPT N2<br />영&nbsp;&nbsp;어 · TOEIC 690</p>
+              <div class="lang-list">
+                <div class="lang-row">
+                  <span class="lang-name"><span>일</span><span>본</span><span>어</span></span>
+                  <span>·</span>
+                  <span>JLPT N2</span>
+                </div>
+                <div class="lang-row">
+                  <span class="lang-name"><span>영</span><span>어</span></span>
+                  <span>·</span>
+                  <span>TOEIC 690</span>
+                </div>
+              </div>
             </div>
 
             <div class="side-group">
