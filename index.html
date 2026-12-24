@@ -410,7 +410,7 @@
     /* ===== Page 3: About (자기소개) ===== */
     .about-grid {
       display: grid;
-      grid-template-columns: minmax(250px, 28%) minmax(0, 1fr) minmax(195px, 18.5%);
+      grid-template-columns: minmax(250px, 28%) minmax(0, 1fr) minmax(220px, 19.5%);
       gap: clamp(20px, 2.2vw, 34px);
       align-items: stretch;
     }
@@ -642,7 +642,7 @@
     .tools-card {
       background: #ffffff;
       border-radius: 14px;
-      padding: clamp(22px, 2.2vw, 30px) clamp(20px, 1.8vw, 26px);
+      padding: clamp(24px, 2.2vw, 32px) clamp(22px, 2vw, 28px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -652,7 +652,7 @@
     .tool-group {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .tool-label {
@@ -664,22 +664,23 @@
 
     .tool-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px 12px;
+      grid-template-columns: repeat(2, 62px);
+      justify-content: center;
+      gap: 16px 18px;
       justify-items: center;
       align-items: center;
     }
 
     .tool-icon {
-      width: 58px;
-      height: 58px;
+      width: 62px;
+      height: 62px;
       object-fit: contain;
       border-radius: 12px;
       display: block;
     }
     .tool-icon.is-sm {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 8px;
     }
 
