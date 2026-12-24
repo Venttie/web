@@ -79,6 +79,7 @@
       max-width: 1120px;
       display: flex;
       flex-direction: column;
+      align-items: stretch;
     }
 
     /* Eyebrow row */
@@ -146,6 +147,11 @@
       flex-direction: column;
       gap: clamp(24px, 4.4vh, 52px);
       padding-top: clamp(16px, 2.8vh, 32px);
+    }
+
+    .align-to-wordmark {
+      width: 100%;
+      margin-left: 0;
     }
 
     /* Korean Tagline Row */
@@ -293,22 +299,23 @@
   <main class="cover" aria-label="2026 UXUI Design Portfolio">
     <section class="plane-top">
       <div class="inner">
-        <div class="eyebrow-row">
+        <div class="eyebrow-row align-to-wordmark">
           <span class="eyebrow">2026 UXUI DESIGN</span>
           <span class="rule-dark" aria-hidden="true"></span>
         </div>
         <!-- Baseline sits at exact y=170 (bottom edge of viewBox), zero gap and zero overlap -->
-        <!-- Masking a gradient rect flattens overlapping glyph stems into one seamless color -->
-        <svg class="wordmark-svg" viewBox="0 0 980 170" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Portfolio.">
+        <!-- Hard-edge horizontal split matching original PDF/JPG: glossy #000->#3d3d3d upper half, sharp cut to solid #000 lower half -->
+        <svg id="topWordmarkSvg" class="wordmark-svg" viewBox="0 0 980 170" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Portfolio.">
           <defs>
-            <linearGradient id="topWordGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="170">
-              <stop offset="0%" stop-color="#3a3a3a" />
-              <stop offset="48%" stop-color="#222222" />
-              <stop offset="66.67%" stop-color="#060606" />
+            <linearGradient id="topWordGrad" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="170">
+              <stop offset="0%" stop-color="#050505" />
+              <stop offset="50%" stop-color="#3c3c3c" />
+              <stop offset="50.01%" stop-color="#000000" />
               <stop offset="100%" stop-color="#000000" />
             </linearGradient>
             <mask id="topWordMask" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="170">
               <text
+                id="topWordText"
                 class="wordmark-text"
                 x="490"
                 y="170"
@@ -328,7 +335,7 @@
         <div class="reflection-wrap" aria-hidden="true">
           <!-- Exact mirror of the top SVG anchored at y=0 (top edge of dark plane) -->
           <!-- Masked rect guarantees overlapping glyph stems never double-blend -->
-          <svg class="wordmark-svg" viewBox="0 0 980 170" preserveAspectRatio="xMidYMin meet">
+          <svg id="reflectWordmarkSvg" class="wordmark-svg" viewBox="0 0 980 170" preserveAspectRatio="xMidYMin meet">
             <defs>
               <linearGradient id="reflectGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="155">
                 <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
@@ -355,7 +362,7 @@
       </div>
 
       <div class="bottom-content">
-        <div class="tagline-row">
+        <div class="tagline-row align-to-wordmark">
           <p class="tagline">보이는 화면 너머, 사람의 경험을 설계하는 디자이너</p>
           <span class="rule-light" aria-hidden="true"></span>
         </div>
@@ -376,5 +383,56 @@
       </div>
     </section>
   </main>
+
+  <script>
+    (function () {
+      function alignRowsToWordmark() {
+        var text = document.getElementById("topWordText");
+        var topSvg = document.getElementById("topWordmarkSvg");
+        var reflectSvg = document.getElementById("reflectWordmarkSvg");
+        if (!text || !topSvg || !reflectSvg) return;
+
+        var bbox = text.getBBox();
+        if (!bbox || bbox.width <= 0) return;
+
+        // Small horizontal breathing padding only for anti-aliasing (1px)
+        var x = bbox.x;
+        var w = bbox.width;
+        var h = 170;
+        var vb = x + " 0 " + w + " " + h;
+
+        topSvg.setAttribute("viewBox", vb);
+        reflectSvg.setAttribute("viewBox", vb);
+
+        // Update mask and rect bounds so nothing gets clipped on either side
+        var topMask = document.getElementById("topWordMask");
+        var reflectMask = document.getElementById("reflectMask");
+        if (topMask) {
+          topMask.setAttribute("x", x - 20);
+          topMask.setAttribute("width", w + 40);
+        }
+        if (reflectMask) {
+          reflectMask.setAttribute("x", x - 20);
+          reflectMask.setAttribute("width", w + 40);
+        }
+        var topRect = topSvg.querySelector("rect");
+        var reflectRect = reflectSvg.querySelector("rect");
+        if (topRect) {
+          topRect.setAttribute("x", x - 20);
+          topRect.setAttribute("width", w + 40);
+        }
+        if (reflectRect) {
+          reflectRect.setAttribute("x", x - 20);
+          reflectRect.setAttribute("width", w + 40);
+        }
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(alignRowsToWordmark);
+      }
+      window.addEventListener("load", alignRowsToWordmark);
+      alignRowsToWordmark();
+    })();
+  </script>
 </body>
 </html>
