@@ -19,12 +19,12 @@
 
     :root {
       --white: #ffffff;
-      --dark: #111111;
-      --ink: #0a0a0a;
-      --muted-dark: rgba(255, 255, 255, 0.88);
-      --muted-label: rgba(255, 255, 255, 0.96);
-      --line-dark: rgba(20, 20, 20, 0.82);
-      --line-light: rgba(255, 255, 255, 0.82);
+      --dark: #181818;
+      --ink: #2c2c2c;
+      --muted-dark: rgba(255, 255, 255, 0.86);
+      --muted-label: rgba(255, 255, 255, 0.94);
+      --line-dark: rgba(44, 44, 44, 0.72);
+      --line-light: rgba(255, 255, 255, 0.72);
       --font-sans: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       --font-kr: "Pretendard", "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     }
@@ -87,7 +87,7 @@
       display: flex;
       align-items: center;
       gap: clamp(16px, 2.2vw, 32px);
-      margin-bottom: clamp(10px, 1.4vw, 18px);
+      margin-bottom: clamp(14px, 2vw, 26px);
       width: 100%;
       opacity: 0;
       transform: translateY(8px);
@@ -130,10 +130,10 @@
       letter-spacing: -13px;
     }
 
-    /* Bottom block sits with a clean breathing gap below the horizon, matching reference JPG */
+    /* Bottom block starts just below the horizon so curved bottoms kiss cleanly with tight JPG spacing */
     .reflection-wrap {
       width: 100%;
-      margin-top: clamp(6px, 0.72vh, 10px);
+      margin-top: clamp(2px, 0.25vh, 4px);
       overflow: hidden;
       pointer-events: none;
       user-select: none;
@@ -146,8 +146,8 @@
       max-width: 1120px;
       display: flex;
       flex-direction: column;
-      gap: clamp(24px, 4.4vh, 52px);
-      padding-top: clamp(16px, 2.8vh, 32px);
+      gap: clamp(28px, 5vh, 58px);
+      padding-top: clamp(8px, 1.4vh, 20px);
     }
 
     .align-to-wordmark {
@@ -304,9 +304,9 @@
           <span class="eyebrow">2026 UXUI DESIGN</span>
           <span class="rule-dark" aria-hidden="true"></span>
         </div>
-        <!-- Overshoot-safe viewBox (h=176) so period (.) and curved bottoms of o stay 100% unclipped -->
+        <!-- Overshoot-safe viewBox (h=175) so period (.) and curved bottoms of o stay 100% unclipped -->
         <!-- Hard-edge horizontal split matching original PDF/JPG: glossy #000->#4e4e4e upper half, sharp cut to solid #000 lower half -->
-        <svg id="topWordmarkSvg" class="wordmark-svg" viewBox="0 0 980 176" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Portfolio.">
+        <svg id="topWordmarkSvg" class="wordmark-svg" viewBox="0 0 980 175" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Portfolio.">
           <defs>
             <linearGradient id="topWordGrad" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="170">
               <stop offset="0%" stop-color="#000000" />
@@ -316,7 +316,7 @@
               <stop offset="50.01%" stop-color="#000000" />
               <stop offset="100%" stop-color="#000000" />
             </linearGradient>
-            <mask id="topWordMask" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="176">
+            <mask id="topWordMask" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="175">
               <text
                 id="topWordText"
                 class="wordmark-text"
@@ -331,7 +331,7 @@
               <path d="M 355.41 105.15 C 358.5 88.18, 365.44 82.55, 378.56 82.55 L 394.76 82.55 L 394.76 108.24 L 355.41 108.24 Z" fill="#000000" />
             </mask>
           </defs>
-          <rect id="topWordRect" x="0" y="0" width="980" height="176" fill="url(#topWordGrad)" mask="url(#topWordMask)" />
+          <rect id="topWordRect" x="0" y="0" width="980" height="175" fill="url(#topWordGrad)" mask="url(#topWordMask)" />
         </svg>
       </div>
     </section>
@@ -339,18 +339,18 @@
     <section class="plane-bottom">
       <div class="inner">
         <div class="reflection-wrap" aria-hidden="true">
-          <!-- Exact mirror with overshoot headroom (translate y=6, h=176) so reflected period (.) and o stay 100% unclipped -->
+          <!-- Exact mirror with overshoot headroom (translate y=5, h=175) and faster JPG-matched fade (y2=110) -->
           <!-- Masked rect guarantees overlapping glyph stems never double-blend -->
-          <svg id="reflectWordmarkSvg" class="wordmark-svg" viewBox="0 0 980 176" preserveAspectRatio="xMidYMin meet">
+          <svg id="reflectWordmarkSvg" class="wordmark-svg" viewBox="0 0 980 175" preserveAspectRatio="xMidYMin meet">
             <defs>
-              <linearGradient id="reflectGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="160">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
-                <stop offset="30%" stop-color="#dcdcdc" stop-opacity="0.72" />
-                <stop offset="65%" stop-color="#666666" stop-opacity="0.24" />
-                <stop offset="100%" stop-color="#111111" stop-opacity="0" />
+              <linearGradient id="reflectGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="110">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="28%" stop-color="#d4d4d4" stop-opacity="0.72" />
+                <stop offset="62%" stop-color="#5a5a5a" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#181818" stop-opacity="0" />
               </linearGradient>
-              <mask id="reflectMask" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="176">
-                <g transform="translate(0, 6) scale(1, -1)">
+              <mask id="reflectMask" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="175">
+                <g transform="translate(0, 5) scale(1, -1)">
                   <text
                     class="wordmark-text"
                     x="490"
@@ -365,7 +365,7 @@
                 </g>
               </mask>
             </defs>
-            <rect id="reflectWordRect" x="0" y="0" width="980" height="176" fill="url(#reflectGrad)" mask="url(#reflectMask)" />
+            <rect id="reflectWordRect" x="0" y="0" width="980" height="175" fill="url(#reflectGrad)" mask="url(#reflectMask)" />
           </svg>
         </div>
       </div>
@@ -407,7 +407,7 @@
         // Small horizontal breathing padding only for anti-aliasing (1px)
         var x = bbox.x;
         var w = bbox.width;
-        var h = 176;
+        var h = 175;
         var vb = x + " 0 " + w + " " + h;
 
         topSvg.setAttribute("viewBox", vb);
