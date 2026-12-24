@@ -330,7 +330,7 @@
               <rect x="372" y="81.9" width="21" height="6" fill="#000000" />
             </mask>
           </defs>
-          <rect x="0" y="0" width="980" height="170" fill="url(#topWordGrad)" mask="url(#topWordMask)" />
+          <rect id="topWordRect" x="0" y="0" width="980" height="170" fill="url(#topWordGrad)" mask="url(#topWordMask)" />
         </svg>
       </div>
     </section>
@@ -364,7 +364,7 @@
                 </g>
               </mask>
             </defs>
-            <rect x="0" y="0" width="980" height="170" fill="url(#reflectGrad)" mask="url(#reflectMask)" />
+            <rect id="reflectWordRect" x="0" y="0" width="980" height="170" fill="url(#reflectGrad)" mask="url(#reflectMask)" />
           </svg>
         </div>
       </div>
@@ -423,8 +423,8 @@
           reflectMask.setAttribute("x", x - 20);
           reflectMask.setAttribute("width", w + 40);
         }
-        var topRect = topSvg.querySelector("rect");
-        var reflectRect = reflectSvg.querySelector("rect");
+        var topRect = document.getElementById("topWordRect");
+        var reflectRect = document.getElementById("reflectWordRect");
         if (topRect) {
           topRect.setAttribute("x", x - 20);
           topRect.setAttribute("width", w + 40);
