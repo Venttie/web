@@ -310,13 +310,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 120px;
+      padding: clamp(28px, 3.2vw, 44px) clamp(24px, 5.8vw, 120px) clamp(48px, 6vh, 80px);
     }
 
     .page-inner {
       width: 100%;
-      max-width: none;
-      margin: 0;
+      max-width: 1280px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -324,7 +324,7 @@
 
     .running-header {
       font-family: var(--font-sans);
-      font-size: clamp(14px, 1vw, 18px);
+      font-size: clamp(13px, 1.05vw, 16px);
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #2f2f2f;
@@ -349,13 +349,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(56px, 9vh, 120px);
-      padding-top: clamp(12px, 3vh, 48px);
-      padding-bottom: 0;
+      gap: clamp(56px, 10vh, 140px);
+      padding-top: clamp(20px, 5vh, 68px);
+      padding-bottom: clamp(20px, 5vh, 64px);
     }
 
     .intro-statement {
-      font-size: clamp(30px, 3.5vw, 56px);
+      font-size: clamp(26px, 3.65vw, 52px);
       line-height: 1.32;
       letter-spacing: -0.035em;
       font-weight: 600;
@@ -371,7 +371,7 @@
     .pillar-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(32px, 5vw, 96px);
+      gap: clamp(28px, 4.2vw, 72px);
     }
 
     .pillar {
@@ -410,10 +410,9 @@
     /* ===== Page 3: About (자기소개) ===== */
     .about-grid {
       display: grid;
-      grid-template-columns: minmax(280px, 24%) minmax(0, 1fr) minmax(240px, 19%);
-      gap: clamp(24px, 2.2vw, 40px);
+      grid-template-columns: minmax(250px, 28%) minmax(0, 1fr) minmax(220px, 19.5%);
+      gap: clamp(20px, 2.2vw, 34px);
       align-items: stretch;
-      flex: 1;
     }
 
     .about-left {
@@ -665,24 +664,24 @@
 
     .tool-grid {
       display: grid;
-      grid-template-columns: repeat(2, 70px);
+      grid-template-columns: repeat(2, 62px);
       justify-content: center;
-      gap: 18px 22px;
+      gap: 16px 18px;
       justify-items: center;
       align-items: center;
     }
 
     .tool-icon {
-      width: 70px;
-      height: 70px;
+      width: 62px;
+      height: 62px;
       object-fit: contain;
-      border-radius: 13px;
+      border-radius: 12px;
       display: block;
     }
     .tool-icon.is-sm {
-      width: 48px;
-      height: 48px;
-      border-radius: 9px;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
     }
 
     /* ===== Page 4: Index ===== */
@@ -786,9 +785,6 @@
 
     /* ===== Responsive ===== */
     @media (max-width: 1080px) {
-      .page-section {
-        padding: 64px 48px;
-      }
       .about-grid {
         grid-template-columns: 1fr;
       }
