@@ -304,9 +304,9 @@
           <span class="eyebrow">2026 UXUI DESIGN</span>
           <span class="rule-dark" aria-hidden="true"></span>
         </div>
-        <!-- Exact overshoot height (h=172, text y=170): curved bottoms kiss horizon at 0px gap, zero clipping -->
+        <!-- Top wordmark seated flush (h=169) so black stems fuse directly into the bottom dark plane with zero white sliver -->
         <!-- Hard-edge horizontal split matching original PDF/JPG: glossy #000->#4e4e4e upper half, sharp cut to solid #000 lower half -->
-        <svg id="topWordmarkSvg" class="wordmark-svg" viewBox="0 0 980 172" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Portfolio.">
+        <svg id="topWordmarkSvg" class="wordmark-svg" viewBox="0 0 980 169" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Portfolio.">
           <defs>
             <linearGradient id="topWordGrad" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="170">
               <stop offset="0%" stop-color="#000000" />
@@ -407,11 +407,11 @@
         // Small horizontal breathing padding only for anti-aliasing (1px)
         var x = bbox.x;
         var w = bbox.width;
-        var h = 172;
-        var vb = x + " 0 " + w + " " + h;
+        var topVb = x + " 0 " + w + " 169";
+        var reflectVb = x + " 0 " + w + " 172";
 
-        topSvg.setAttribute("viewBox", vb);
-        reflectSvg.setAttribute("viewBox", vb);
+        topSvg.setAttribute("viewBox", topVb);
+        reflectSvg.setAttribute("viewBox", reflectVb);
 
         // Update mask and rect bounds so nothing gets clipped on either side
         var topMask = document.getElementById("topWordMask");
