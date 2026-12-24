@@ -40,13 +40,13 @@
       overflow-x: hidden;
     }
 
-    /* Exact 50/50 split centered on the viewport horizon */
+    /* Horizon split matching reference JPG proportions (54.6% white / 45.4% dark) */
     .cover {
       position: relative;
       width: 100%;
       min-height: 100svh;
       display: grid;
-      grid-template-rows: 1fr 1fr;
+      grid-template-rows: 1.2fr 1fr;
       overflow: hidden;
     }
 
@@ -130,9 +130,10 @@
       letter-spacing: -13px;
     }
 
-    /* Bottom block sits flush at top of dark plane, directly mirroring baseline */
+    /* Bottom block sits with a clean breathing gap below the horizon, matching reference JPG */
     .reflection-wrap {
       width: 100%;
+      margin-top: clamp(6px, 0.72vh, 10px);
       overflow: hidden;
       pointer-events: none;
       user-select: none;
