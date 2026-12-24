@@ -339,9 +339,9 @@
     <section class="plane-bottom">
       <div class="inner">
         <div class="reflection-wrap" aria-hidden="true">
-          <!-- Exact mirror flush to horizon (translate y=2, h=172): zero gap, zero overlap, zero clipping -->
+          <!-- Exact mirror with full overshoot headroom (translate y=4, h=174): period dot 100% unclipped -->
           <!-- Masked rect guarantees overlapping glyph stems never double-blend -->
-          <svg id="reflectWordmarkSvg" class="wordmark-svg" viewBox="0 0 980 172" preserveAspectRatio="xMidYMin meet">
+          <svg id="reflectWordmarkSvg" class="wordmark-svg" viewBox="0 0 980 174" preserveAspectRatio="xMidYMin meet">
             <defs>
               <linearGradient id="reflectGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="110">
                 <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
@@ -349,8 +349,8 @@
                 <stop offset="62%" stop-color="#5a5a5a" stop-opacity="0.22" />
                 <stop offset="100%" stop-color="#181818" stop-opacity="0" />
               </linearGradient>
-              <mask id="reflectMask" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="172">
-                <g transform="translate(0, 2) scale(1, -1)">
+              <mask id="reflectMask" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="174">
+                <g transform="translate(0, 4) scale(1, -1)">
                   <text
                     class="wordmark-text"
                     x="490"
@@ -365,7 +365,7 @@
                 </g>
               </mask>
             </defs>
-            <rect id="reflectWordRect" x="0" y="0" width="980" height="172" fill="url(#reflectGrad)" mask="url(#reflectMask)" />
+            <rect id="reflectWordRect" x="0" y="0" width="980" height="174" fill="url(#reflectGrad)" mask="url(#reflectMask)" />
           </svg>
         </div>
       </div>
@@ -408,7 +408,7 @@
         var x = bbox.x;
         var w = bbox.width;
         var topVb = x + " 0 " + w + " 169";
-        var reflectVb = x + " 0 " + w + " 172";
+        var reflectVb = x + " 0 " + w + " 174";
 
         topSvg.setAttribute("viewBox", topVb);
         reflectSvg.setAttribute("viewBox", reflectVb);
