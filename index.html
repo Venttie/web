@@ -414,8 +414,8 @@
     /* ===== Page 3: About (자기소개) ===== */
     .about-grid {
       display: grid;
-      grid-template-columns: minmax(250px, 28%) minmax(0, 1fr) minmax(220px, 19.5%);
-      gap: clamp(20px, 2.2vw, 34px);
+      grid-template-columns: minmax(280px, 34%) minmax(0, 1fr) minmax(220px, 19.5%);
+      gap: clamp(20px, 1.8vw, 31px);
       align-items: stretch;
     }
 
@@ -426,6 +426,7 @@
       gap: clamp(28px, 4vh, 42px);
       padding-top: 4px;
       padding-bottom: 8px;
+      padding-right: clamp(24px, 4.8vw, 88px);
     }
 
     .profile-head {
@@ -816,6 +817,7 @@
       }
       .about-left {
         gap: 24px;
+        padding-right: 0;
       }
       .tools-card {
         display: grid;
