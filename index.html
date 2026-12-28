@@ -327,13 +327,6 @@
       height: 100%;
     }
 
-    #about .running-header {
-      font-size: calc(20 * var(--u));
-      line-height: calc(25 * var(--u));
-      margin-bottom: calc(72 * var(--u));
-      flex-shrink: 0;
-    }
-
     .page-inner {
       width: 100%;
       max-width: 1280px;
@@ -341,15 +334,6 @@
       display: flex;
       flex-direction: column;
       flex: 1;
-    }
-
-    .running-header {
-      font-family: var(--font-sans);
-      font-size: clamp(13px, 1.05vw, 16px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #2f2f2f;
-      margin-bottom: clamp(32px, 5vh, 64px);
     }
 
     /* ===== Reveal on scroll ===== */
@@ -377,13 +361,6 @@
     #intro .page-inner {
       max-width: calc(1693 * var(--u));
       height: 100%;
-    }
-
-    #intro .running-header {
-      font-size: calc(20 * var(--u));
-      line-height: calc(25 * var(--u));
-      margin-bottom: calc(128 * var(--u));
-      flex-shrink: 0;
     }
 
     .intro-body {
@@ -820,13 +797,6 @@
       margin: 0 auto;
     }
 
-    #index .running-header {
-      font-size: calc(20 * var(--u));
-      line-height: calc(25 * var(--u));
-      margin-bottom: 0;
-      flex-shrink: 0;
-    }
-
     .index-wrap {
       flex: 1;
       min-height: 0;
@@ -936,11 +906,6 @@
         overflow: visible;
         padding: 48px 32px 64px;
       }
-      #intro .running-header {
-        font-size: 14px;
-        line-height: 1.3;
-        margin-bottom: 32px;
-      }
       .intro-body {
         gap: 48px;
       }
@@ -953,11 +918,6 @@
         height: auto;
         overflow: visible;
         padding: 48px 32px 64px;
-      }
-      #about .running-header {
-        font-size: 14px;
-        line-height: 1.3;
-        margin-bottom: 32px;
       }
       .about-grid {
         grid-template-columns: 1fr;
@@ -981,11 +941,6 @@
         overflow: visible;
         padding: 48px 32px 64px;
       }
-      #index .running-header {
-        font-size: 14px;
-        line-height: 1.3;
-        margin-bottom: 32px;
-      }
       .index-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 28px 20px;
@@ -996,9 +951,6 @@
       .page-section {
         min-height: auto;
         padding: 36px 20px 56px;
-      }
-      .running-header {
-        margin-bottom: 28px;
       }
       .intro-body {
         gap: 48px;
@@ -1037,9 +989,87 @@
         transition: none;
       }
     }
-  </style>
+  
+    /* Shared portfolio navigation */
+    :root { --nav-height: clamp(60px, 8svh, 80px); }
+    .site-nav {
+      position:fixed; inset:0 0 auto; z-index:20;
+      color:#181818; font:600 15px/1.25 var(--font-sans);
+      transition:background .22s, box-shadow .22s;
+    }
+    .site-nav.scrolled {
+      background:rgba(255,255,255,.89);
+      -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+      box-shadow:0 1px 0 #18181812;
+    }
+    .site-nav nav {
+      width:87.5%; max-width:1680px; height:var(--nav-height);
+      display:flex; align-items:center; margin:auto; gap:clamp(18px,3vw,52px);
+    }
+    .site-nav a {
+      display:inline-flex; align-items:center; min-height:44px;
+      position:relative; color:inherit; text-decoration:none; letter-spacing:-.025em;
+    }
+    .site-nav .brand {font-size:30px; font-weight:900; letter-spacing:-.065em; margin-right:auto}
+    .site-nav .jump:after {
+      position:absolute; bottom:6px; left:0; right:0; height:2px;
+      content:''; background:currentColor; transform:scaleX(0); transform-origin:left;
+      transition:transform .2s;
+    }
+    .site-nav .jump:is(:hover,:focus-visible,[aria-current]):after { transform:scaleX(1) }
+    .site-nav .resume {
+      min-height:40px; padding:0 18px; border:1px solid #181818; border-radius:50px;
+      gap:8px; transition:color .2s,background .2s;
+    }
+    .site-nav .resume:is(:hover,:focus-visible) {background:#181818;color:white}
+    .site-nav svg {width:1em;height:1em}
+    .cover .plane-top {padding-top:calc(var(--nav-height) + 12px)}
+    #intro .page-inner:before, #about .page-inner:before, #index .page-inner:before {
+      content:'';display:block;flex:none;height:calc(25 * var(--u));
+    }
+    #about .page-inner:before {margin-bottom:calc(72 * var(--u))}
+    #intro .page-inner:before {margin-bottom:calc(128 * var(--u))}
+    #contact {scroll-margin-top:calc(var(--nav-height) + 26px)}
+    #contact:target a {text-decoration:underline;text-underline-offset:4px}
+    #work {scroll-margin-top:calc(23 * var(--u))}
+    @media(min-width:1081px) and (max-height:655px) {
+      :root {--nav-height:48px}
+      #about {padding-top:max(23px,calc(54px - 9svh))}
+    }
+    @media(max-width:1080px) {
+      #intro .page-inner:before,#about .page-inner:before,#index .page-inner:before {height:54px;margin-bottom:0}
+      #work {scroll-margin-top:48px}
+      #about .page-inner,.about-grid,.about-left,.about-center,.tools-card {height:auto;min-height:max-content;flex:none}
+      .about-center .info-card:nth-child(n) {flex:none;min-height:max-content}
+      .about-grid {grid-auto-rows:max-content}
+      .profile-head {flex-wrap:wrap}
+      .profile-head .profile-photo {max-width:48%}
+      .site-nav nav {width:calc(100% - 64px)}
+    }
+    @media(max-width:720px) {
+      :root {--nav-height:60px}
+      .site-nav nav {width:calc(100% - 36px);gap:clamp(10px,3.4vw,20px);font-size:clamp(12px,3.35vw,14px)}
+      .site-nav .brand {font-size:clamp(21px,6vw,26px)}
+      .site-nav .resume {min-height:34px;padding:0 9px;gap:3px}
+    }
+    @media(max-width:360px) {
+      .site-nav nav {width:calc(100% - 24px);gap:9px}
+      .site-nav .resume {padding:0 6px}
+    }
+    @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+    @media(prefers-reduced-motion:reduce){.site-nav,.site-nav a,.site-nav .jump:after{transition:none}}
+</style>
 </head>
 <body id="top">
+  <header class="site-nav">
+    <nav aria-label="포트폴리오 메뉴">
+      <a class="brand" href="#top" aria-label="Kihun. 표지로 이동">Kihun.</a>
+      <a class="jump" href="#work">Work</a>
+      <a class="jump" href="#about">About</a>
+      <a class="jump" href="#contact">Contact</a>
+      <a class="resume" href="Kihun-Noh-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume 이력 PDF 새 탭에서 열기">Resume<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+    </nav>
+  </header>
   <main class="cover" aria-label="2026 UXUI Design Portfolio">
     <section class="plane-top">
       <div class="inner">
@@ -1140,7 +1170,6 @@
     <!-- Page 2: Sticky (Intro) -->
     <section id="intro" class="page-section" aria-label="자기소개 요약">
       <div class="page-inner">
-        <header class="running-header">UXUI Design Portfolio</header>
         <div class="intro-body">
           <h2 class="intro-statement reveal">
             사용자가 <strong>망설이는 순간에 주목</strong>합니다.<br />
@@ -1174,7 +1203,6 @@
     <!-- Page 3: About (자기소개) -->
     <section id="about" class="page-section" aria-label="노기훈 소개 및 이력">
       <div class="page-inner">
-        <header class="running-header">UXUI Design Portfolio</header>
         <div class="about-grid">
           <!-- Left Column -->
           <aside class="about-left reveal">
@@ -1187,7 +1215,7 @@
               </div>
             </div>
 
-            <div class="side-group">
+            <div class="side-group" id="contact">
               <h3 class="side-heading">Contact</h3>
               <span class="contact-line">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.50,2.14 C4.76,2.16 3.90,2.98 3.34,3.62 C2.78,4.26 2.36,5.13 2.16,5.99 C1.95,6.84 1.94,7.88 2.09,8.75 C2.24,9.62 2.65,10.43 3.06,11.21 C3.48,11.98 4.04,12.70 4.60,13.42 C5.16,14.14 5.78,14.84 6.42,15.52 C7.06,16.20 7.76,16.87 8.45,17.50 C9.14,18.13 9.83,18.75 10.55,19.30 C11.28,19.86 11.99,20.43 12.78,20.82 C13.57,21.22 14.42,21.55 15.28,21.68 C16.14,21.80 17.10,21.78 17.95,21.58 C18.79,21.38 19.70,21.01 20.36,20.47 C21.02,19.93 21.88,19.05 21.89,18.32 C21.90,17.59 21.04,16.73 20.44,16.08 C19.84,15.43 19.04,14.52 18.30,14.42 C17.55,14.32 16.73,15.21 15.96,15.48 C15.18,15.75 14.38,16.21 13.62,16.05 C12.86,15.89 12.10,15.11 11.40,14.53 C10.69,13.95 9.97,13.25 9.37,12.56 C8.77,11.87 7.95,11.15 7.78,10.39 C7.61,9.62 8.07,8.76 8.35,7.97 C8.63,7.17 9.56,6.36 9.46,5.62 C9.37,4.87 8.44,4.07 7.78,3.49 C7.12,2.91 6.24,2.12 5.50,2.14 Z"/></svg>
@@ -1319,7 +1347,6 @@
     <!-- Page 4: Index -->
     <section id="index" class="page-section index-section" aria-label="프로젝트 인덱스">
       <div id="work" class="page-inner">
-        <header class="running-header">UXUI Design Portfolio</header>
         <div class="index-wrap">
           <div class="index-card reveal">
             <h2 class="index-title">Index</h2>
@@ -1438,6 +1465,26 @@
         });
       }, { threshold: 0.12 });
       els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      const header=document.querySelector('.site-nav');
+      const links=header.querySelectorAll('.jump');
+      const about=document.getElementById('about'), work=document.getElementById('index'), contact=document.getElementById('contact');
+      function sync(){
+        header.classList.toggle('scrolled',scrollY>8);
+        const mark=innerHeight*.38, rect=contact.getBoundingClientRect();
+        const active=work.getBoundingClientRect().top<=mark ? '#work'
+          : about.getBoundingClientRect().top<=mark ? (location.hash==='#contact' && rect.bottom>header.offsetHeight && rect.top<innerHeight ? '#contact':'#about') : '';
+        links.forEach(link=>{
+          if(link.hash===active)link.setAttribute('aria-current','location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      ['scroll','resize','hashchange','pageshow'].forEach(type=>addEventListener(type,sync,{passive:true}));
+      sync();
     })();
   </script>
 </body>
