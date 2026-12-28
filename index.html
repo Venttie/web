@@ -44,7 +44,9 @@
     .cover {
       position: relative;
       width: 100%;
-      min-height: 100svh;
+      margin-top: var(--nav-height);
+      height: calc(100svh - var(--nav-height));
+      min-height: calc(100svh - var(--nav-height));
       display: grid;
       grid-template-rows: 1.2fr 1fr;
       overflow: hidden;
@@ -314,9 +316,10 @@
     }
 
     #about {
-      --u: min(calc(100vw / 1920), calc(100svh / 1080));
-      min-height: 100svh;
-      height: 100svh;
+      --u: min(calc(100vw / 1920), calc((100svh - var(--nav-height)) / 1080));
+      min-height: calc(100svh - var(--nav-height));
+      height: calc(100svh - var(--nav-height));
+      scroll-margin-top: var(--nav-height);
       padding: calc(23 * var(--u)) calc(120 * var(--u)) calc(120 * var(--u));
       justify-content: flex-start;
       overflow: hidden;
@@ -348,11 +351,12 @@
       transform: translateY(0);
     }
 
-    /* ===== Page 2: Intro (Sticky) — Figma 1920x1080 exact proportions scaled to fit 100svh ===== */
+    /* ===== Page 2: Intro (Sticky) — Figma 1920x1080 exact proportions scaled to fit below fixed header ===== */
     #intro {
-      --u: min(calc(100vw / 1920), calc(100svh / 1080));
-      min-height: 100svh;
-      height: 100svh;
+      --u: min(calc(100vw / 1920), calc((100svh - var(--nav-height)) / 1080));
+      min-height: calc(100svh - var(--nav-height));
+      height: calc(100svh - var(--nav-height));
+      scroll-margin-top: var(--nav-height);
       padding: calc(23 * var(--u)) calc(107 * var(--u)) calc(120 * var(--u)) calc(120 * var(--u));
       justify-content: flex-start;
       overflow: hidden;
@@ -776,7 +780,7 @@
 
 
     /* Work index */
-    #index {background:white; padding:var(--nav-height) 0 0; min-height:100svh; justify-content:center}
+    #index {background:white; padding:0; min-height:calc(100svh - var(--nav-height)); scroll-margin-top:var(--nav-height); justify-content:center}
     #work {width:min(84%,1750px);margin:0 auto;scroll-margin-top:var(--nav-height)}
     .works {list-style:none;color:#191b1d;font-family:var(--font-sans);border-bottom:1px solid #ccc}
     .work-link {display:grid;grid-template-columns:1fr 24%;gap:3%;align-items:center;
@@ -893,6 +897,7 @@
     :root { --nav-height: clamp(60px, 8svh, 80px); }
     .site-nav {
       position:fixed; inset:0 0 auto; z-index:20;
+      background:#ffffff;
       color:#181818; font:600 15px/1.25 var(--font-sans);
       transition:background .22s, box-shadow .22s;
     }
@@ -922,7 +927,7 @@
     }
     .site-nav .resume:is(:hover,:focus-visible) {background:#181818;color:white}
     .site-nav svg {width:1em;height:1em}
-    .cover .plane-top {padding-top:calc(var(--nav-height) + 12px)}
+    .cover .plane-top {padding-top:12px}
     #intro .page-inner:before, #about .page-inner:before {
       content:'';display:block;flex:none;height:calc(25 * var(--u));
     }
