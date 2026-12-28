@@ -790,16 +790,14 @@
     .work-link.tracking,.work-link.tracking * {cursor:none}
     #work .tracking .work-title {color:#b5b5b5; transform:translateX(-1.15vw)}
     .tracking .work-kind {color:#aaa; transform:translateX(1vw)}
-    .work-window,.view-dot {position:fixed;pointer-events:none;left:0;top:0;z-index:24;
+    .work-window {position:fixed;pointer-events:none;left:0;top:0;z-index:24;
       visibility:hidden;opacity:0;scale:.72;transform:translate(-50%,-50%);
-      transition:opacity .14s,scale .24s cubic-bezier(.2,.75,.3,1),visibility 0s .24s}
-    .work-window {width:min(29vw,49svh,570px);padding:16px;display:grid;overflow:hidden;background:#efefef}
+      transition:opacity .14s,scale .24s cubic-bezier(.2,.75,.3,1),visibility 0s .24s;
+      width:min(29vw,49svh,570px);padding:16px;display:grid;overflow:hidden;background:#efefef}
     .work-window img {grid-area:1 / 1;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
       opacity:0;transform:translateY(12%);transition:opacity .18s, transform .28s ease-out}
     .work-window img.show {opacity:1;transform:none}
-    .view-dot {display:grid;place-items:center;background:#465bea;color:white;font:500 clamp(13px,1.16vw,22px) var(--font-sans);
-      width:clamp(56px,5.8vw,112px);aspect-ratio:1;border-radius:50%;letter-spacing:-.03em}
-    .show-work .work-window,.show-work .view-dot {visibility:visible;opacity:1;scale:1;transition-delay:0s}
+    .show-work .work-window {visibility:visible;opacity:1;scale:1;transition-delay:0s}
     @media (hover:none),(pointer:coarse),(max-width:760px) {
       #index{min-height:auto;padding:calc(var(--nav-height) + 32px) 0 64px}
       #work{width:89%}
@@ -809,7 +807,7 @@
       .work-link img {display:block;width:100%;height:auto;grid-column:2;grid-row:1/3}
     }
     @media(prefers-reduced-motion:reduce){
-      .work-window,.work-window img,.view-dot,#work .work-title,#work .work-kind {transition:none!important;transform:none!important}
+      .work-window,.work-window img,#work .work-title,#work .work-kind {transition:none!important;transform:none!important}
     }
     @media (max-width: 1080px) {
       #intro {
@@ -1348,11 +1346,10 @@
   </script>
 
   <div class="work-window" aria-hidden="true"></div>
-  <span class="view-dot" aria-hidden="true">View</span>
   <script>
   (() => {
     const fine=matchMedia('(hover:hover) and (pointer:fine) and (min-width:761px)');
-    const panel=document.querySelector('.work-window'), dot=document.querySelector('.view-dot');
+    const panel=document.querySelector('.work-window');
     const links=Array.from(document.querySelectorAll('.work-link'));
     const previews=links.map(a=>panel.appendChild(a.querySelector('img').cloneNode()));
     let current=-1,x=0,y=0,raf=0;
@@ -1369,7 +1366,6 @@
       const halfX=panel.offsetWidth/2+6, halfY=panel.offsetHeight/2+6;
       const clamp=(v,bound,half)=>Math.max(half,Math.min(v,bound-half));
       panel.style.translate=clamp(x,innerWidth,halfX)+'px '+clamp(y,innerHeight,halfY)+'px';
-      dot.style.translate=x+'px '+y+'px';
       if(i===current)return;
       if(current>=0)links[current].classList.remove('tracking');
       current=i;
