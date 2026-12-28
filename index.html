@@ -40,15 +40,15 @@
       overflow-x: hidden;
     }
 
-    /* Horizon split matching reference JPG proportions (54.6% white / 45.4% dark) */
+    /* Horizon split centered at exact 50/50 of the 1080p viewport (white header blends seamlessly into top plane) */
     .cover {
       position: relative;
       width: 100%;
-      margin-top: var(--nav-height);
-      height: calc(100svh - var(--nav-height));
-      min-height: calc(100svh - var(--nav-height));
+      margin-top: 0;
+      height: 100svh;
+      min-height: 100svh;
       display: grid;
-      grid-template-rows: 1.2fr 1fr;
+      grid-template-rows: 1fr 1fr;
       overflow: hidden;
     }
 
@@ -927,7 +927,7 @@
     }
     .site-nav .resume:is(:hover,:focus-visible) {background:#181818;color:white}
     .site-nav svg {width:1em;height:1em}
-    .cover .plane-top {padding-top:12px}
+    .cover .plane-top {padding-top:var(--nav-height)}
     #intro .page-inner:before, #about .page-inner:before {
       content:'';display:block;flex:none;height:calc(25 * var(--u));
     }
