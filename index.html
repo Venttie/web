@@ -960,6 +960,11 @@
       .site-nav nav {width:calc(100% - 24px);gap:9px}
       .site-nav .resume {padding:0 6px}
     }
+    @media(min-width:1081px) {
+      html { scroll-snap-type: y mandatory; }
+      .cover { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 0; }
+      #intro, #about, #index { scroll-snap-align: start; scroll-snap-stop: always; }
+    }
     @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
     @media(prefers-reduced-motion:reduce){.site-nav,.site-nav a,.site-nav .jump:after{transition:none}}
 </style>
