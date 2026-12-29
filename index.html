@@ -43,7 +43,7 @@
       overflow-x: clip;
     }
 
-    /* Horizon split centered at exact 50/50 of the 1080p viewport (white header blends seamlessly into top plane) */
+    /* Horizon split with bottom dark plane fixed at 450px and inner text scaled proportionally */
     .cover {
       position: relative;
       width: 100%;
@@ -51,7 +51,7 @@
       height: 100svh;
       min-height: 100svh;
       display: grid;
-      grid-template-rows: 1fr 1fr;
+      grid-template-rows: 1fr 450px;
       overflow: hidden;
     }
 
@@ -75,7 +75,7 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 0 6vw clamp(28px, 4.4vh, 48px);
+      padding: 0 6vw clamp(26px, 4.2vh, 46px);
       overflow: hidden;
     }
 
@@ -151,8 +151,8 @@
       max-width: 1120px;
       display: flex;
       flex-direction: column;
-      gap: clamp(28px, 5vh, 58px);
-      padding-top: clamp(8px, 1.4vh, 20px);
+      gap: clamp(26px, 4.76vh, 55px);
+      padding-top: clamp(7px, 1.33vh, 19px);
     }
 
     .align-to-wordmark {
@@ -173,7 +173,7 @@
 
     .tagline {
       font-family: var(--font-kr);
-      font-size: clamp(14px, 1.9vw, 27px);
+      font-size: clamp(13px, 1.81vw, 26px);
       font-weight: 600;
       letter-spacing: -0.025em;
       color: var(--muted-dark);
@@ -207,12 +207,12 @@
     .meta-item {
       display: flex;
       flex-direction: column;
-      gap: clamp(10px, 1.15vw, 22px);
+      gap: clamp(9.5px, 1.1vw, 21px);
     }
 
     .meta-label {
       font-family: var(--font-sans);
-      font-size: clamp(14px, 1.3vw, 25px);
+      font-size: clamp(13px, 1.24vw, 24px);
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -221,7 +221,7 @@
 
     .meta-value {
       font-family: var(--font-sans);
-      font-size: clamp(13px, 1.25vw, 24px);
+      font-size: clamp(12px, 1.19vw, 23px);
       font-weight: 500;
       letter-spacing: -0.015em;
       line-height: 1.2;
