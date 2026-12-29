@@ -241,7 +241,7 @@ if(!reduced.matches){
 
 const cover=$('.diaryCover'), binding=$('.binding')
 Promise.all(Array.from(binding.children,i=>i.decode())).then(()=>binding.classList.add('ready')).catch(()=>{binding.outerHTML='<img src="sw-1.webp" alt="SWEETORY">'})
-const under=[$('.jump'),$('.overviewCopy'),$('.overview')],rear=$('.binding .back'),near=$('.binding .front')
+const under=[$('.wrap.jump'),$('.overviewCopy'),$('.overview')],rear=$('.binding .back'),near=$('.binding .front')
 let ticking=false,last=-1
 function liftCover(){
  ticking=false
