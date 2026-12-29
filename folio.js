@@ -31,3 +31,10 @@ function indicate(){
  links.forEach((a,i)=>a.classList.toggle('active',i===Math.max(0,current)));
 }
 if(articles.length){indicate();addEventListener('scroll',indicate,{passive:true})}
+
+const siteNav=document.querySelector('.site-nav');
+if(siteNav){
+ const navToggle=()=>siteNav.classList.toggle('scrolled',scrollY>8);
+ ['scroll','resize','pageshow'].forEach(t=>addEventListener(t,navToggle,{passive:true}));
+ navToggle();
+}

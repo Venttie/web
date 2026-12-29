@@ -930,11 +930,6 @@
       transition:transform .2s;
     }
     .site-nav .jump:is(:hover,:focus-visible,[aria-current]):after { transform:scaleX(1) }
-    .site-nav .resume {
-      min-height:40px; padding:0 18px; border:1px solid #181818; border-radius:50px;
-      gap:8px; transition:color .2s,background .2s;
-    }
-    .site-nav .resume:is(:hover,:focus-visible) {background:#181818;color:white}
     .site-nav svg {width:1em;height:1em}
     .cover .plane-top {padding-top:var(--nav-height)}
     #intro .page-inner:before, #about .page-inner:before {
@@ -963,11 +958,9 @@
       :root {--nav-height:60px}
       .site-nav nav {width:calc(100% - 36px);gap:clamp(10px,3.4vw,20px);font-size:clamp(12px,3.35vw,14px)}
       .site-nav .brand {font-size:clamp(21px,6vw,26px)}
-      .site-nav .resume {min-height:34px;padding:0 9px;gap:3px}
     }
     @media(max-width:360px) {
       .site-nav nav {width:calc(100% - 24px);gap:9px}
-      .site-nav .resume {padding:0 6px}
     }
     @media(min-width:1081px) {
       html { scroll-snap-type: y mandatory; }
@@ -985,7 +978,6 @@
       <a class="jump" href="#work">Work</a>
       <a class="jump" href="#about">About</a>
       <a class="jump" href="#contact">Contact</a>
-      <a class="resume" href="Kihun-Noh-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume 이력 PDF 새 탭에서 열기">Resume<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
     </nav>
   </header>
   <main class="cover" aria-label="2026 UXUI Design Portfolio">
