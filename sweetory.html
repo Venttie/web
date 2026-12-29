@@ -20,26 +20,69 @@ dialog{padding:0;background:#151515;border:0;color:white;max-width:none;max-heig
 
 @media(min-width:961px){.showcase{padding-block:4svh 6svh;--sheet:min(80vw,max(92svh,calc(151svh - 420px)),1440px)}.showcase h2{font-size:min(3.6vw,5svh);margin:1.5svh 0 2svh}.rail{padding-block:2svh 3svh}.showcase .board figcaption{margin-top:10px}.rack{min-height:46px}.rail .board{scroll-snap-stop:always}}
 @media(max-width:960px){.opening h2,.study h2,.tint h2{font-size:clamp(28px,7.5vw,40px)}.moment h3 br{display:block}.rack h3{min-height:2.6em}.paper span{height:30px;width:30px;line-height:30px}.jump{gap:12px}}
+
+.diaryCover{position:relative;z-index:1;background:#ffe8e0;box-shadow:0 18px 28px -25px #530c1c66;isolation:isolate}
+.diaryCover button{display:block;width:100%;cursor:zoom-in}
+.diaryCover img{height:auto}.diaryCover button:focus-visible{outline-offset:-5px}
+.coverFx{display:none}
+.jump{padding:26px 0;border-bottom:1px solid #ecdcd9;gap:clamp(14px,2.6vw,44px)}
+.overviewCopy{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding-block:clamp(62px,7vw,130px)}
+.overviewCopy h2{font-size:clamp(32px,3.6vw,60px);margin:18px 0 0}.overviewCopy p{margin:0 0 10px}
+.journey{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:5%;align-items:center;padding-block:clamp(28px,4vw,70px)}
+.journey+.journey{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);border-top:1px solid #ecd6d6;padding-block:clamp(58px,6vw,105px)}
+.journey:first-of-type figure{grid-column:1;grid-row:1}.journey .bio small{letter-spacing:.045em}
+.bio h3,.insight h3{font-size:clamp(29px,2.5vw,44px);line-height:1.23;margin:14px 0 0}
+.bio dl{margin:22px 0}.bio dt{color:#ae253a;font-weight:750;font-size:14px;letter-spacing:0}
+.bio dd{margin:4px 0 16px;color:#5e5253;line-height:1.6;font-size:clamp(16px,1.1vw,19px)}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.features a{display:block;border:1px solid #f0dfdc;border-radius:14px;background:white;padding:10px;transition:box-shadow .28s,transform .28s}
+.features div{overflow:hidden;border-radius:7px;aspect-ratio:2;background:#f2f2f7}
+.features img{transform:translateY(-5%);transition:transform .5s}
+.features strong,.features em{display:block;padding:0 3px}.features strong{margin-top:9px;font-size:16px}
+.features span{float:right;color:#ba253b}.features em{font-size:13px;font-style:normal;color:#705959}
+.features a:is(:hover,:focus-visible){box-shadow:0 8px 18px #78132814;transform:translateY(-3px)}
+.features a:is(:hover,:focus-visible) img{transform:translateY(-10%) scale(1.05)}
+.insight{text-align:center;border-top:1px solid #ecd6d6;padding-top:clamp(50px,6vw,104px)}
+#persona .space{padding-bottom:clamp(60px,7vw,130px)}
+@media(max-width:960px){
+.journey,.journey+.journey{display:flex;flex-direction:column;align-items:stretch;gap:32px}
+.journey figure{order:-1}.features div{aspect-ratio:2.1}.bio h3 br{display:none}.bio h3{max-width:16em}.bio small{font-size:12px}
+.insight h3{font-size:clamp(22px,4.8vw,34px)}
+}
+@media(max-width:760px){.overviewCopy{display:block;padding-block:44px}.overviewCopy p{margin:18px 0 4px}.jump{padding:18px 0;font-size:13px}.jump button{margin:0}.tint h2{margin:18px 0 0}.journey{gap:22px}.bio h3{font-size:25px}.features strong{font-size:15px}.features em{font-size:12px}.diaryCover:after{content:'↗';position:absolute;bottom:2%;right:2%;background:#48101bbd;color:white;border-radius:50%;width:28px;line-height:28px;text-align:center;pointer-events:none}}
+@media(prefers-reduced-motion:no-preference){
+.coverFx{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;animation:retire 1ms 1.2s forwards}
+.coverFx i{position:absolute;inset:0;background:linear-gradient(180deg,#ef5765 0%,#9a162a 88%,#ffe8e0 88%);animation:unveil .86s both}
+.coverFx i:nth-child(1){mask-image:radial-gradient(ellipse 24% 16% at 19% 30%,black 48%,transparent);animation-delay:.06s}
+.coverFx i:nth-child(2){mask-image:radial-gradient(ellipse 22% 14% at 17% 67%,black 55%,transparent);animation-delay:.28s}
+.coverFx i:nth-child(3){mask-image:radial-gradient(ellipse 12% 38% at 48% 49%,black 30%,transparent);animation-duration:1.1s}
+.coverFx i:nth-child(4){mask-image:radial-gradient(ellipse 27% 62% at 72% 48%,black 39%,transparent);animation-duration:.89s}
+.coverFx i:nth-child(5){background:linear-gradient(115deg,transparent 34%,#fff2 49%,transparent 60%);animation:lightSweep 1.2s both}
+.diaryCover{animation:coverIn .58s ease-out both}
+@keyframes coverIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes unveil{from{opacity:.92}to{opacity:0}}
+@keyframes lightSweep{from{transform:translateX(-75%)}to{transform:translateX(75%)}}
+@keyframes retire{to{visibility:hidden}}
+.journey.waiting .board,.journey.waiting .bio{opacity:0;transform:translateX(-24px)}.journey+.journey.waiting .board,.journey.waiting .bio{transform:translateX(24px)}.journey+.journey.waiting .bio{transform:translateX(-24px)}
+.journey .bio{transition:opacity .55s .15s,transform .55s .15s}.journey.waiting .features a{opacity:0}.features a{transition:opacity .5s .38s,transform .28s,box-shadow .28s}.features a+a{transition-delay:.48s,0s,0s}
+#persona{overflow:clip}
+}
 </style></head><body id="top">
 <header><nav><a class="logo" href="index.html#top">Kihun.</a><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="#contact">Contact ↗</a></nav><div id="progress"></div></header>
 <main>
-<section class="hero"><div class="wrap duo">
-<div class="intro"><span class="over">01 &nbsp; / &nbsp; Mobile App Design</span>
-<h1><img src="sw-logo.webp" alt="SWEETORY"></h1>
-<h2>달콤한 순간이 쌓여,<br>나만의 이야기로</h2>
-<p>디저트를 찾고, 맛과 식감을 기록하고,<br>그날의 취향으로 다음 메뉴를 고르는 앱</p>
-<a href="#preview" class="pill">앱 화면 둘러보기 <span>↓</span></a></div>
-<div class="visual" aria-hidden="true"><img class="water" src="sw-symbol.webp" alt=""><div class="phone rear"><div class="glass"><img src="sw-ui2.webp" alt=""></div></div><img class="front" src="sw-phone.webp" alt=""></div>
-</div></section>
-<div class="wrap meta"><div><small>Period</small>2026.09 – 10 · 3주</div><div><small>Contribution</small>개인 프로젝트 100%</div><div><small>Role</small>UX Research · IA · UI Design</div><div><small>Tools</small>Figma · ChatGPT · Ai · Ps</div></div>
-<div class="wrap jump"><a href="#research">사용자 조사</a><a href="#flow">설계 과정</a><a href="#brand">브랜딩</a><a href="#preview">앱 체험</a><a href="#showcase">UI 장표</a><button data-slide="1">원본 장표 19장 ↗</button></div>
-<section class="wrap opening pair"><div><small>Overview</small><h2>흩어진 디저트 기록을<br>다음 선택으로</h2><p>예전에 먹은 디저트를 다시 고를 때, 사진 한 장으로는 부족했습니다. 스위토리는 메뉴를 찾는 순간부터 어떤 맛이 좋았는지 기록하고 다시 꺼내 보는 과정까지 연결합니다.</p><a class="line" href="#research">설계 과정 따라가기 ↓</a></div><figure class="board " id="sheet1"><button class="paper" data-slide="1" aria-label="01장 표지 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-1.webp" alt="표지 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>01 / 19</b> 표지</figcaption></figure></section><div class="spread overview"><figure class="board " id="sheet2"><button class="paper" data-slide="2" aria-label="02장 서비스 개요 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-2.webp" alt="서비스 개요 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>02 / 19</b> 서비스 개요</figcaption></figure></div><section class="study" id="research"><div class="pin"><div class="wrap"><small>01 &nbsp; / &nbsp; Research</small><h2>사진은 남았는데, 왜 또 검색하게 될까요?</h2><div class="researchGrid"><article class="moment live"><div><small>01 &nbsp; — &nbsp; 시장 조사</small><h3>디저트를 찾는 곳과<br>기록하는 곳이 달라요.</h3><p>SNS에서 메뉴를 발견하고 지도에 가게를 저장합니다. 시간이 지나면 장소는 남아도 어떤 디저트를 왜 골랐는지 다시 찾아봐야 합니다.</p></div><figure class="board " id="sheet3"><button class="paper" data-slide="3" aria-label="03장 시장 조사 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-3.webp" alt="시장 조사 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>03 / 19</b> 시장 조사</figcaption></figure></article><article class="moment "><div><small>02 &nbsp; — &nbsp; 사용자 조사</small><h3>후기만으로는 맛을<br>예상하기 어려워요.</h3><p>디저트 카페 이용자 7명의 경험을 조사했습니다. 메뉴를 찾기 위해 여러 앱을 오가거나, 평점이 높아도 내 입맛에 맞을지 알기 어렵다는 의견이 나왔습니다.</p></div><figure class="board " id="sheet4"><button class="paper" data-slide="4" aria-label="04장 사용자 조사 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-4.webp" alt="사용자 조사 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>04 / 19</b> 사용자 조사</figcaption></figure></article><article class="moment "><div><small>03 &nbsp; — &nbsp; 핵심 문제</small><h3>탐색과 선택, 그리고<br>기록이 끊기는 순간</h3><p>반복되는 검색, 취향을 판단할 단서 부족, 다시 쓰기 어려운 기록. 세 가지 문제를 기준으로 화면마다 어떤 정보를 먼저 보여줄지 정했습니다.</p></div><figure class="board " id="sheet5"><button class="paper" data-slide="5" aria-label="05장 핵심 문제 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-5.webp" alt="핵심 문제 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>05 / 19</b> 핵심 문제</figcaption></figure></article></div><div class="studyLinks"><button aria-pressed="true">시장 조사</button><button aria-pressed="false">사용자 조사</button><button aria-pressed="false">핵심 문제</button></div></div></div></section><div class="wrap findingsArea"><h3>사용자 의견을 설계에 반영한 방법</h3><div class="findings"><div class="row labels"><b>조사에서 나온 어려움</b><b>화면에 반영한 결정</b><b>관련 시안</b></div>
+<section id="sheet1" class="diaryCover" aria-label="SWEETORY 다이어리 표지">
+<h1><button data-slide="1" aria-label="SWEETORY 표지 확대"><img width="2320" height="1305" fetchpriority="high" src="sw-1.webp" alt="SWEETORY — 달콤한 순간이 쌓여, 나만의 이야기로. 디저트 다이어리 앱 UX/UI 개인 프로젝트. 2026년 9월부터 10월까지 3주간 진행."></button></h1>
+<div class="coverFx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></section><div class="wrap jump"><a href="#research">사용자 조사</a><a href="#persona">페르소나</a><a href="#flow">설계 과정</a><a href="#brand">브랜딩</a><a href="#preview">앱 체험</a><a href="#showcase">UI 장표</a><button data-slide="1">원본 장표 19장 ↗</button></div>
+<section class="wrap overviewCopy"><div><small>Overview &nbsp; / &nbsp; Mobile App Design</small><h2>흩어진 디저트 기록을 <br>다음 선택으로</h2></div><div><p>사진으로 남긴 디저트, 어떤 맛이 좋아서 다시 먹고 싶었을까요? 스위토리는 사진에 메뉴와 장소, 맛과 식감을 함께 기록하고 다음 메뉴를 고를 때 그 경험을 다시 꺼내 보는 디저트 다이어리입니다.</p><a class="line" href="#research">설계 과정 따라가기 ↓</a><a class="line" href="#preview">앱 화면 둘러보기 ↓</a></div></section><div class="spread overview"><figure class="board " id="sheet2"><button class="paper" data-slide="2" aria-label="02장 서비스 개요 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-2.webp" alt="서비스 개요 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>02 / 19</b> 서비스 개요</figcaption></figure></div><section class="study" id="research"><div class="pin"><div class="wrap"><small>01 &nbsp; / &nbsp; Research</small><h2>사진은 남았는데, 왜 또 검색하게 될까요?</h2><div class="researchGrid"><article class="moment live"><div><small>01 &nbsp; — &nbsp; 시장 조사</small><h3>디저트를 찾는 곳과<br>기록하는 곳이 달라요.</h3><p>SNS에서 메뉴를 발견하고 지도에 가게를 저장합니다. 시간이 지나면 장소는 남아도 어떤 디저트를 왜 골랐는지 다시 찾아봐야 합니다.</p></div><figure class="board " id="sheet3"><button class="paper" data-slide="3" aria-label="03장 시장 조사 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-3.webp" alt="시장 조사 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>03 / 19</b> 시장 조사</figcaption></figure></article><article class="moment "><div><small>02 &nbsp; — &nbsp; 사용자 조사</small><h3>후기만으로는 맛을<br>예상하기 어려워요.</h3><p>디저트 카페 이용자 7명의 경험을 조사했습니다. 메뉴를 찾기 위해 여러 앱을 오가거나, 평점이 높아도 내 입맛에 맞을지 알기 어렵다는 의견이 나왔습니다.</p></div><figure class="board " id="sheet4"><button class="paper" data-slide="4" aria-label="04장 사용자 조사 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-4.webp" alt="사용자 조사 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>04 / 19</b> 사용자 조사</figcaption></figure></article><article class="moment "><div><small>03 &nbsp; — &nbsp; 핵심 문제</small><h3>탐색과 선택, 그리고<br>기록이 끊기는 순간</h3><p>반복되는 검색, 취향을 판단할 단서 부족, 다시 쓰기 어려운 기록. 세 가지 문제를 기준으로 화면마다 어떤 정보를 먼저 보여줄지 정했습니다.</p></div><figure class="board " id="sheet5"><button class="paper" data-slide="5" aria-label="05장 핵심 문제 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-5.webp" alt="핵심 문제 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>05 / 19</b> 핵심 문제</figcaption></figure></article></div><div class="studyLinks"><button aria-pressed="true">시장 조사</button><button aria-pressed="false">사용자 조사</button><button aria-pressed="false">핵심 문제</button></div></div></div></section><div class="wrap findingsArea"><h3>사용자 의견을 설계에 반영한 방법</h3><div class="findings"><div class="row labels"><b>조사에서 나온 어려움</b><b>화면에 반영한 결정</b><b>관련 시안</b></div>
 <div class="row"><b>여러 앱에서 검색을 반복해요.</b><span>탐색 안에서 다른 사람의 기록까지 연결</span><button data-ui="9">커뮤니티 ↗</button></div>
 <div class="row"><b>가게보다 메뉴부터 보고 싶어요.</b><span>디저트 종류와 재료를 탐색의 입구로 배치</span><button data-ui="1">Discover ↗</button></div>
 <div class="row"><b>후기만으로 맛이 짐작되지 않아요.</b><span>사전에 맛과 식감, 만드는 과정 수록</span><button data-ui="17">디저트 사전 ↗</button></div>
 <div class="row"><b>평점만 보고 고르기 어려워요.</b><span>같은 기준으로 두 메뉴를 나란히 비교</span><button data-ui="15">메뉴 비교 ↗</button></div>
 <div class="row"><b>예전 사진을 다시 쓰기 어려워요.</b><span>사진에 메뉴와 장소, 취향 태그를 함께 저장</span><button data-ui="10">기록 작성 ↗</button></div>
-</div></div><section class="tint"><div class="wrap space"><small>02 &nbsp; / &nbsp; Persona & Journey</small><h2>같은 메뉴 앞에서 서로 다른 고민을 합니다.</h2><div class="people"><article class="pair person live"><div><img src="sw-persona1.webp" alt=""><small>Type A · 이시은</small><h3>좋아했던 맛을 다시 찾고 싶어요.</h3><p>취향이 뚜렷해도 기록이 흩어져 있으면 예전 메뉴를 다시 찾기 어렵습니다. 다이어리를 날짜와 태그로 돌아볼 수 있게 했습니다.</p></div><figure class="board " id="sheet6"><button class="paper" data-slide="6" aria-label="06장 취향이 뚜렷한 탐색가 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-6.webp" alt="취향이 뚜렷한 탐색가 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>06 / 19</b> 취향이 뚜렷한 탐색가</figcaption></figure></article><article class="pair person "><div><img src="sw-persona2.webp" alt=""><small>Type B · 박지원</small><h3>처음 먹어도 입에 맞을까요?</h3><p>낯선 이름과 사진만으로는 식감을 짐작하기 어렵습니다. 사전에서 용어를 풀고 두 메뉴를 같은 항목으로 비교하게 했습니다.</p></div><figure class="board " id="sheet7"><button class="paper" data-slide="7" aria-label="07장 선택 기준이 필요한 이용자 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-7.webp" alt="선택 기준이 필요한 이용자 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>07 / 19</b> 선택 기준이 필요한 이용자</figcaption></figure></article></div><div class="turn"><button aria-label="이전 페르소나">←</button><output></output><button aria-label="다음 페르소나">→</button></div></div></section><section id="flow" class="wrap space"><small>03 &nbsp; / &nbsp; User flow</small>
+</div></div><section class="tint" id="persona"><div class="wrap space"><small>02 &nbsp; / &nbsp; Persona &amp; Journey</small><h2>같은 메뉴 앞에서 서로 다른 고민을 합니다.</h2>
+<article class="journey"><div class="bio"><small>Type A &nbsp; / &nbsp; 이시은 · 취향이 뚜렷한 탐색가</small><h3>좋아했던 맛을 <br>다시 찾고 싶어요.</h3><dl><dt>Pain Point</dt><dd>디저트 사진과 저장한 장소가 흩어져 있어 예전에 어떤 메뉴를 왜 좋아했는지 떠올리기 어렵습니다.</dd><dt>Design Solution</dt><dd>다이어리에서 사진과 태그로 지난 기록을 다시 찾고, 마이에서 자주 선택한 맛과 식감을 모아 볼 수 있게 했습니다.</dd></dl><div class="features"><a href="#preview" data-feature="2" aria-label="Diary 기록 다시 찾기 목업 보기"><div><img src="sw-ui2.webp" alt="" loading="lazy"></div><strong>Diary <span>↘</span></strong><em>기록 다시 찾기</em></a><a href="#preview" data-feature="4" aria-label="My 취향 태그 요약 목업 보기"><div><img src="sw-ui4.webp" alt="" loading="lazy"></div><strong>My <span>↘</span></strong><em>취향 태그 요약</em></a></div></div><figure class="board " id="sheet6"><button class="paper" data-slide="6" aria-label="06장 취향이 뚜렷한 탐색가 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-6.webp" alt="취향이 뚜렷한 탐색가 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>06 / 19</b> 취향이 뚜렷한 탐색가</figcaption></figure></article>
+<article class="journey"><div class="bio"><small>Type B &nbsp; / &nbsp; 박지원 · 선택 기준이 필요한 이용자</small><h3>처음 먹어도 <br>입에 맞을까요?</h3><dl><dt>Pain Point</dt><dd>낯선 메뉴는 이름과 사진만으로 맛과 식감을 짐작하기 어렵습니다. 다른 사람의 평점만으로는 선택을 확신하기 어렵습니다.</dd><dt>Design Solution</dt><dd>탐색에서 생김새와 재료를 단서로 메뉴를 찾고, 디저트 사전에서 두 메뉴의 식감과 풍미를 같은 기준으로 비교하도록 설계했습니다.</dd></dl><div class="features"><a href="#preview" data-feature="3" aria-label="Taste 사전과 비교 목업 보기"><div><img src="sw-ui3.webp" alt="" loading="lazy"></div><strong>Taste <span>↘</span></strong><em>사전과 비교</em></a><a href="#preview" data-feature="1" aria-label="Discover 메뉴별 탐색 목업 보기"><div><img src="sw-ui1.webp" alt="" loading="lazy"></div><strong>Discover <span>↘</span></strong><em>메뉴별 탐색</em></a></div></div><figure class="board " id="sheet7"><button class="paper" data-slide="7" aria-label="07장 선택 기준이 필요한 이용자 확대"><img loading="lazy" draggable="false" width="2320" height="1305" src="sw-7.webp" alt="선택 기준이 필요한 이용자 원본 장표"><span aria-hidden="true">↗</span></button><figcaption><b>07 / 19</b> 선택 기준이 필요한 이용자</figcaption></figure></article>
+<div class="insight"><small>Shared Insight</small><h3>발견한 정보와 먹어본 경험을 <br>나에게 맞는 다음 선택으로 연결하기</h3></div></div></section><section id="flow" class="wrap space"><small>03 &nbsp; / &nbsp; User flow</small>
 <h2>기록한 맛이 다음 선택의<br>기준이 되려면</h2>
 <p>맛과 식감을 기록할 때와 비교할 때 같은 표현을 쓸 수 있도록 태그를 연결했습니다. 딸기 타르트를 먹은 날을 예로 들어볼게요.</p>
 <div class="sequence"><div><b>01 &nbsp; 발견</b><h3>딸기 타르트를 발견해요.</h3><p>메뉴에서 출발해 다른 사람이 남긴 기록을 살펴봅니다.</p></div><div><b>02 &nbsp; 기록</b><h3>어떤 점이 좋았나요?</h3><div class="tags"><button aria-pressed="true">#상큼한</button><button aria-pressed="true">#바삭한</button><button aria-pressed="false">#달콤한</button></div></div><div><b>03 &nbsp; 재발견</b><h3>다음에는 어떤 디저트를?</h3><p id="result" aria-live="polite"></p></div></div>
@@ -103,13 +146,6 @@ studyBtns.forEach((b,i)=>b.onclick=()=>{
  selectStudy(i)
 })
 addEventListener('scroll',syncStudy,{passive:true});addEventListener('resize',syncStudy);syncStudy()
-const people=all('.person')
-function switchPerson(i){
- people.forEach((p,j)=>p.classList.toggle('live',i===j))
- $('.tint output').textContent='0'+(i+1)+' / 02'
-}
-switchPerson(0)
-all('.tint .turn button').forEach(b=>b.onclick=()=>switchPerson(people[0].classList.contains('live')?1:0))
 const rail=$('.rail'),panels=all('.rail figure'),arrows=all('.rack button')
 const heads=['홈에서 만나는 취향별 추천','메뉴와 다른 사람의 기록을 함께 탐색','타임라인과 달력으로 다시 찾기','사진에 태그와 감상 남기기','사전과 비교로 알아보는 맛의 차이','누적된 기록으로 살펴보는 취향']
 let slideIndex=-1
@@ -170,4 +206,31 @@ if(!reduced.matches){
  }
  addEventListener('scroll',drift,{passive:true})
 }
+
+const cover=$('.diaryCover'), opening=$('.overviewCopy')
+function liftCover(){
+ let f=Math.min(1,Math.max(0,scrollY/cover.offsetHeight))
+ cover.style.translate=reduced.matches?'none':'0 -'+(f*2.6)+'%'
+ cover.style.boxShadow='0 '+(12+f*14)+'px 30px -18px #530c1c33'
+}
+addEventListener('scroll',liftCover,{passive:true});liftCover()
+if(!reduced.matches){
+ const showPerson=new IntersectionObserver(posts=>posts.forEach(p=>{
+  if(p.isIntersecting){p.target.classList.remove('waiting');showPerson.unobserve(p.target)}
+ }),{rootMargin:'0px 0px -6% 0px'})
+ all('.journey').forEach(j=>{j.classList.add('waiting');showPerson.observe(j)})
+}
+all('[data-feature]').forEach(a=>a.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ const i=Number(a.dataset.feature)
+ const start=demo.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+ const pos=mq.matches?(demo.offsetHeight-innerHeight+66)*(i+.5)/5:0
+ history.pushState(null,'','#preview')
+ window.scrollTo({top:start+pos,behavior:'instant'})
+ scrollState()
+ tab(i)
+ sc.scrollTop=0
+ all('#tabs button')[i].focus({preventScroll:true})
+})
 </script></body></html>
