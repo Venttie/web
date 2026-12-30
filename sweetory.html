@@ -215,7 +215,7 @@ function tab(i){
  $('#writeSheet').hidden=i!==2
  $('#detail').textContent=i===2?'기록 장표 ↗':'설계 장표 보기 ↗'
  all('#tabs button,#dock button').forEach((b,j)=>b.setAttribute('aria-pressed',j%5===i));screenImg.src='sw-ui'+i+'.webp';screenImg.alt=names[i]+' 앱 디자인';dock.style.backgroundImage='url('+screenImg.getAttribute('src')+')';sc.scrollTop=0;$('#caption h2').innerHTML=desc[i][0];$('#caption p').textContent=desc[i][1];for(let e of [screenImg,$('#caption')]){e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter')}}
-names.slice(0,5).forEach((n,i)=>{btn($('#tabs'),n,()=>tab(i));btn(dock,'',()=>tab(i)).setAttribute('aria-label',n)});$('#full').onclick=()=>openView(cur,true,groupIds[0]);
+const iaTabs=['Home','Discover','Diary','Taste','My'];iaTabs.forEach((n,i)=>{btn($('#tabs'),n,()=>tab(i));btn(dock,'',()=>tab(i)).setAttribute('aria-label',names[i])});$('#full').onclick=()=>openView(cur,true,groupIds[0]);
 function scrollState(){$('#progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
 addEventListener('scroll',scrollState,{passive:true});addEventListener('resize',scrollState);scrollState();
 tab(0);
