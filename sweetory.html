@@ -341,7 +341,8 @@ function resetCursor(){point=null;hideCursor()}
 rail.addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'||!matchMedia('(hover:hover) and (pointer:fine)').matches)return resetCursor()
  point={x:e.clientX,y:e.clientY}
- cursor.style.transform='translate3d('+(point.x-32)+'px,'+(point.y-32)+'px,0)'
+ // Individual translate runs before scale so the cursor center stays on the pointer.
+ cursor.style.translate=(point.x-32)+'px '+(point.y-32)+'px'
  refreshCursor()
 })
 rail.addEventListener('pointerleave',resetCursor)
