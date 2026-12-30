@@ -127,6 +127,15 @@ main{padding-top:var(--nav-height)}
  .overviewCopy p{margin-top:14px}
 }
 
+.rail .board:not(.selected) .paper{cursor:pointer}
+.rail .board:not(.selected) .paper span{display:none}
+@media(hover:hover){.rail .board:not(.selected):hover{opacity:.85}}
+@media(max-width:960px){
+ .showcase{--sheet:min(87vw,calc(100vw - 84px))}
+ .rail{gap:8px}
+ .rail .board:not(.selected){transform:scaleY(.95)}
+ .rail .paper:hover{transform:none}
+}
 </style></head><body id="top">
 <header class="site-nav"><nav aria-label="포트폴리오 메뉴"><a class="brand" href="index.html#top" aria-label="Kihun. 표지로 이동">Kihun.</a><a class="jump" href="index.html#work">Work</a><a class="jump" href="index.html#about">About</a></nav><div id="progress"></div></header>
 <main>
@@ -215,11 +224,28 @@ addEventListener('scroll',syncStudy,{passive:true});addEventListener('resize',sy
 const rail=$('.rail'),panels=all('.rail figure'),arrows=all('.rack button')
 const heads=['홈에서 만나는 취향별 추천','메뉴와 다른 사람의 기록을 함께 탐색','타임라인과 달력으로 다시 찾기','사진에 태그와 감상 남기기','사전과 비교로 알아보는 맛의 차이','누적된 기록으로 살펴보는 취향']
 let slideIndex=-1
+function panelOffset(panel){
+ const box=panel.getBoundingClientRect(),track=rail.getBoundingClientRect()
+ return box.left+box.width/2-track.left-track.width/2
+}
+panels.forEach((panel,i)=>{
+ const button=panel.querySelector('.paper')
+ button.dataset.label=button.getAttribute('aria-label').replace(/ 확대$/,'')
+ button.onclick=()=>{
+  if(i!==slideIndex||Math.abs(panelOffset(panel))>2){goPanel(i);return}
+  openView(Number(button.dataset.slide))
+ }
+})
 function markPanel(){
- const i=panels.reduce((best,p,j)=>Math.abs(p.getBoundingClientRect().left+p.offsetWidth/2-rail.clientWidth/2)<Math.abs(panels[best].getBoundingClientRect().left+panels[best].offsetWidth/2-rail.clientWidth/2)?j:best,0)
+ const i=panels.reduce((best,p,j)=>Math.abs(panelOffset(p))<Math.abs(panelOffset(panels[best]))?j:best,0)
  if(i===slideIndex)return
  slideIndex=i
- panels.forEach((p,j)=>p.classList.toggle('selected',j===i))
+ panels.forEach((p,j)=>{
+  p.classList.toggle('selected',j===i)
+  const button=p.querySelector('.paper')
+  button.setAttribute('aria-label',button.dataset.label+(j===i?' 확대':' 가운데로 이동'))
+  button.tabIndex=j===i?0:-1
+ })
  $('.rack output').textContent='0'+(i+1)+' / 06'
  $('.rack h3').textContent=heads[i]
  $('.meter i').style.transform='translateX('+100*i+'%)'
@@ -230,7 +256,7 @@ function markPanel(){
 let reduced=matchMedia('(prefers-reduced-motion:reduce)')
 function goPanel(i){
  const p=panels[Math.max(0,Math.min(5,i))]
- rail.scrollBy({left:p.getBoundingClientRect().left+p.offsetWidth/2-rail.clientWidth/2,behavior:reduced.matches?'instant':'smooth'})
+ rail.scrollBy({left:panelOffset(p),behavior:reduced.matches?'instant':'smooth'})
 }
 arrows.forEach((b,i)=>b.onclick=()=>goPanel(slideIndex+2*i-1))
 rail.addEventListener('scroll',markPanel,{passive:true});addEventListener('resize',markPanel);markPanel()
