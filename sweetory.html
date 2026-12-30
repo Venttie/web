@@ -180,12 +180,8 @@ function group(i){all('.filters button').forEach((b,j)=>b.setAttribute('aria-pre
 function recom(){const a=all('.tags [aria-pressed=true]').map(b=>b.textContent.slice(1));$('#result').textContent=a.length?'사전에서 두 메뉴를 비교하며 '+a.join(' · ')+' 맛과 식감에 가까운 쪽을 골라요.':'기억에 남은 맛이나 식감을 하나 골라보세요.'}
 all('.tags button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');recom()});recom();
 const demo=$('#preview'),sc=$('.scroller'),screenImg=$('#screen'),dock=$('#dock');let cur=-1;
-const firstPanel=[0,1,2,4,5], panelTab=[0,1,2,2,3,4];
-function tab(i,fromRail=false){
- if(!fromRail){
-   rail.scrollTo({left:panels[firstPanel[i]].getBoundingClientRect().left-panels[0].getBoundingClientRect().left,behavior:'instant'})
-   markPanel()
- }
+const previewSheets=[13,14,15,17,18];
+function tab(i){
  if(i===cur)return
  cur=i
  $('#writeSheet').hidden=i!==2
@@ -194,7 +190,8 @@ function tab(i,fromRail=false){
 names.slice(0,5).forEach((n,i)=>{btn($('#tabs'),n,()=>tab(i));btn(dock,'',()=>tab(i)).setAttribute('aria-label',n)});$('#full').onclick=()=>openView(cur,true,groupIds[0]);
 function scrollState(){$('#progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
 addEventListener('scroll',scrollState,{passive:true});addEventListener('resize',scrollState);scrollState();
-$('#detail').onclick=()=>openView(13+firstPanel[cur]);
+tab(0);
+$('#detail').onclick=()=>openView(previewSheets[cur]);
 $('#writeSheet').onclick=()=>openView(16);
 
 $('#copy').onclick=async()=>{let email=$('footer a[href^="mailto"]').href.slice(7);try{await navigator.clipboard.writeText(email);$('#copy').textContent='복사 완료';setTimeout(()=>$('#copy').textContent='주소 복사',1800)}catch{prompt('이메일 주소',email)}};
@@ -222,7 +219,6 @@ function markPanel(){
  const i=panels.reduce((best,p,j)=>Math.abs(p.getBoundingClientRect().left+p.offsetWidth/2-rail.clientWidth/2)<Math.abs(panels[best].getBoundingClientRect().left+panels[best].offsetWidth/2-rail.clientWidth/2)?j:best,0)
  if(i===slideIndex)return
  slideIndex=i
- tab(panelTab[i],true)
  panels.forEach((p,j)=>p.classList.toggle('selected',j===i))
  $('.rack output').textContent='0'+(i+1)+' / 06'
  $('.rack h3').textContent=heads[i]
